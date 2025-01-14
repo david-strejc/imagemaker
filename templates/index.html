@@ -161,6 +161,21 @@
             return new bootstrap.Tooltip(tooltipTriggerEl)
         })
 
+        // Update button text based on selected mode
+        const updateButtonText = () => {
+            const btn = document.getElementById('generate-btn');
+            const mode = document.querySelector('input[name="mode"]:checked').value;
+            btn.innerHTML = `<span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span> ${mode === 'create_prompt' ? 'Create Prompt' : 'Generate Image'}`;
+        };
+
+        // Add event listeners to radio buttons
+        document.querySelectorAll('input[name="mode"]').forEach(radio => {
+            radio.addEventListener('change', updateButtonText);
+        });
+
+        // Initialize button text
+        updateButtonText();
+
         // Handle form submission and show loading spinner
         document.querySelector('form').addEventListener('submit', async function(e) {
             const btn = document.getElementById('generate-btn');
