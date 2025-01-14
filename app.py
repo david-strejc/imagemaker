@@ -93,46 +93,8 @@ def create_prompt():
         print(f"Error generating prompt: {e}")
         return jsonify({'error': str(e)}), 500
 
-@app.route('/', methods=['GET', 'POST'])
-def index():
-    if request.method == 'POST':
-        prompt = request.form.get('prompt')
-        if prompt:
-            # Get and validate aspect ratio
-            aspect_ratio = request.form.get('aspect_ratio', '16:9')
-            valid_ratios = {'1:1', '4:3', '3:2', '16:9', '9:16'}
-            if aspect_ratio not in valid_ratios:
-                print(f"Warning: Invalid aspect ratio received: {aspect_ratio}")
-                aspect_ratio = '3:2'  # fallback to default
-            
-            print(f"Generating image with aspect ratio: {aspect_ratio}")
-            
-            # Generate image using Replicate
-            output = replicate.run(
-                "black-forest-labs/flux-1.1-pro-ultra",
-                input={
-                    "raw": False,
-                    "prompt": prompt,
-                    "aspect_ratio": aspect_ratio,
-                    "output_format": "jpg",
-                    "safety_tolerance": 2,
-                    "image_prompt_strength": 0.1
-                }
-            )
-            
-            # Log the response and save the image
-            print(f"Replicate response type: {type(output)}")
-            filename = sanitize_filename(prompt)
-            print(f"Saving image as: {filename}")
-            image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-            
-            # Download and save the image from FileOutput object
-            with open(image_path, 'wb') as f:
-                f.write(output.read())
-            
-            return redirect(url_for('index'))
-    
-    # Pagination settings
+def get_paginated_images():
+    """Helper function to get paginated images"""
     per_page = 12
     page = request.args.get('page', 1, type=int)
     
@@ -153,12 +115,62 @@ def index():
     total = len(all_images)
     start = (page - 1) * per_page
     end = start + per_page
-    images = Pagination(
+    return Pagination(
         items=all_images[start:end],
         page=page,
         per_page=per_page,
         total=total
     )
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'POST':
+        prompt = request.form.get('prompt')
+        if prompt:
+            # Get and validate aspect ratio
+            aspect_ratio = request.form.get('aspect_ratio', '16:9')
+            valid_ratios = {'1:1', '4:3', '3:2', '16:9', '9:16'}
+            if aspect_ratio not in valid_ratios:
+                print(f"Warning: Invalid aspect ratio received: {aspect_ratio}")
+                aspect_ratio = '3:2'  # fallback to default
+            
+            print(f"Generating image with aspect ratio: {aspect_ratio}")
+            
+            try:
+                # Generate image using Replicate
+                output = replicate.run(
+                    "black-forest-labs/flux-1.1-pro-ultra",
+                    input={
+                        "raw": False,
+                        "prompt": prompt,
+                        "aspect_ratio": aspect_ratio,
+                        "output_format": "jpg",
+                        "safety_tolerance": 2,
+                        "image_prompt_strength": 0.1
+                    }
+                )
+                
+                # Log the response and save the image
+            except replicate.exceptions.ModelError as e:
+                print(f"Model error: {e}")
+                error_message = "This prompt was rejected due to potential NSFW content. Please try a different prompt."
+                return render_template('index.html', error=error_message, images=get_paginated_images())
+            except Exception as e:
+                print(f"Unexpected error: {e}")
+                error_message = "An unexpected error occurred. Please try again."
+                return render_template('index.html', error=error_message, images=get_paginated_images())
+            print(f"Replicate response type: {type(output)}")
+            filename = sanitize_filename(prompt)
+            print(f"Saving image as: {filename}")
+            image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            
+            # Download and save the image from FileOutput object
+            with open(image_path, 'wb') as f:
+                f.write(output.read())
+            
+            return redirect(url_for('index'))
+    
+    images = get_paginated_images()
     
     return render_template('index.html', images=images)
 
