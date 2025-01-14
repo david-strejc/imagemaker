@@ -8,7 +8,7 @@
     <style>
         .gallery img {
             width: 100%;
-            height: 200px;
+            aspect-ratio: 1;
             object-fit: cover;
             border-radius: 8px;
             transition: transform 0.3s ease;
@@ -207,7 +207,10 @@
                     if (data.prompt) {
                         promptInput.value = data.prompt;
                         document.getElementById('modeGenerate').checked = true;
-                        // Update button text after mode change
+                        // Update button text and reset spinner state
+                        const btn = document.getElementById('generate-btn');
+                        btn.disabled = false;
+                        btn.querySelector('.spinner-border').classList.add('d-none');
                         updateButtonText();
                     }
                 } catch (error) {
