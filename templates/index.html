@@ -21,6 +21,23 @@
             background: rgba(255, 255, 255, 0.1);
             backdrop-filter: blur(10px);
         }
+        .page-link {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+        }
+        .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .page-item.disabled .page-link {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #6c757d;
+        }
+        .page-link:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
     </style>
 </head>
 <body class="bg-dark text-light">
@@ -58,7 +75,7 @@
                 <div class="mt-5">
                     <h2 class="mb-4">Generated Images</h2>
                     <div class="row gallery">
-                        {% for image in images %}
+                        {% for image in images.items %}
                         <div class="col-md-3 mb-4">
                             <div class="card h-100">
                                 <img src="{{ image.url }}" 
@@ -77,6 +94,49 @@
                         </div>
                         {% endfor %}
                     </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Image navigation">
+                        <ul class="pagination justify-content-center mt-4">
+                            {% if images.has_prev %}
+                            <li class="page-item">
+                                <a class="page-link" href="{{ url_for('index', page=images.prev_num) }}">&laquo; Previous</a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">&laquo; Previous</span>
+                            </li>
+                            {% endif %}
+                            
+                            {% for page_num in images.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
+                                {% if page_num %}
+                                    {% if images.page == page_num %}
+                                    <li class="page-item active">
+                                        <span class="page-link">{{ page_num }}</span>
+                                    </li>
+                                    {% else %}
+                                    <li class="page-item">
+                                        <a class="page-link" href="{{ url_for('index', page=page_num) }}">{{ page_num }}</a>
+                                    </li>
+                                    {% endif %}
+                                {% else %}
+                                    <li class="page-item disabled">
+                                        <span class="page-link">...</span>
+                                    </li>
+                                {% endif %}
+                            {% endfor %}
+                            
+                            {% if images.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="{{ url_for('index', page=images.next_num) }}">Next &raquo;</a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled">
+                                <span class="page-link">Next &raquo;</span>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
                 </div>
             </div>
         </div>

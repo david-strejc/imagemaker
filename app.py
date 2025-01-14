@@ -1,4 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for
+from flask_sqlalchemy import Pagination
+import math
 import replicate
 import os
 import re
@@ -49,14 +51,33 @@ def index():
             
             return redirect(url_for('index'))
     
+    # Pagination settings
+    per_page = 12
+    page = request.args.get('page', 1, type=int)
+    
     # Get list of generated images
-    images = []
+    all_images = []
     for filename in os.listdir(app.config['UPLOAD_FOLDER']):
         if filename.lower().endswith(('.jpg', '.jpeg', '.png')):
-            images.append({
+            all_images.append({
                 'url': url_for('static', filename=f"images/{filename}"),
                 'prompt': ' '.join(filename.split('_')[:-1])  # Extract original prompt
             })
+    
+    # Reverse to show newest first
+    all_images.reverse()
+    
+    # Paginate the images
+    total = len(all_images)
+    start = (page - 1) * per_page
+    end = start + per_page
+    images = Pagination(
+        query=None,
+        page=page,
+        per_page=per_page,
+        total=total,
+        items=all_images[start:end]
+    )
     
     return render_template('index.html', images=images)
 
