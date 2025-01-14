@@ -99,12 +99,13 @@ def index():
         prompt = request.form.get('prompt')
         if prompt:
             # Generate image using Replicate
+            aspect_ratio = request.form.get('aspect_ratio', '3:2')
             output = replicate.run(
                 "black-forest-labs/flux-1.1-pro-ultra",
                 input={
                     "raw": False,
                     "prompt": prompt,
-                    "aspect_ratio": "3:2",
+                    "aspect_ratio": aspect_ratio,
                     "output_format": "jpg",
                     "safety_tolerance": 2,
                     "image_prompt_strength": 0.1

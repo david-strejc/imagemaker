@@ -221,7 +221,10 @@
                     btn.innerHTML = 'Generate Image';
                 }
             } else {
+                // For image generation, let the form submit normally but show loading state
                 btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Generating Image...';
+                // Don't disable the button here since we want the form to submit
+                return true;
             }
         });
     </script>
