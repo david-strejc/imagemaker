@@ -99,7 +99,7 @@ def index():
         prompt = request.form.get('prompt')
         if prompt:
             # Get and validate aspect ratio
-            aspect_ratio = request.form.get('aspect_ratio', '3:2')
+            aspect_ratio = request.form.get('aspect_ratio', '16:9')
             valid_ratios = {'1:1', '4:3', '3:2', '16:9', '9:16'}
             if aspect_ratio not in valid_ratios:
                 print(f"Warning: Invalid aspect ratio received: {aspect_ratio}")
