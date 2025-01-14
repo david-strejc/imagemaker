@@ -166,11 +166,13 @@
             const btn = document.getElementById('generate-btn');
             const mode = document.querySelector('input[name="mode"]:checked').value;
             const spinner = btn.querySelector('.spinner-border') || document.createElement('span');
+            
             spinner.className = 'spinner-border spinner-border-sm d-none';
             spinner.setAttribute('role', 'status');
             spinner.setAttribute('aria-hidden', 'true');
+            
             btn.innerHTML = spinner.outerHTML + ` ${mode === 'create_prompt' ? 'Create Prompt' : 'Generate Image'}`;
-            btn.disabled = false; // Ensure button is enabled when switching modes
+            btn.disabled = false; // re-enable button on mode switch
         };
 
         // Add event listeners to radio buttons
@@ -178,22 +180,27 @@
             radio.addEventListener('change', updateButtonText);
         });
 
-        // Initialize button text
+        // Initialize button text on page load
         updateButtonText();
 
-        // Handle form submission and show loading spinner
+        // Handle form submission
         document.querySelector('form').addEventListener('submit', async function(e) {
             const btn = document.getElementById('generate-btn');
             const promptInput = document.getElementById('promptInput');
             const mode = document.querySelector('input[name="mode"]:checked').value;
             
+            // Show spinner
             btn.disabled = true;
             btn.querySelector('.spinner-border').classList.remove('d-none');
             
             if (mode === 'create_prompt') {
+                // Prevent normal form submission
                 e.preventDefault();
+                
+                // Update button text
                 btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Creating Prompt...';
                 
+                // Make AJAX request to /create-prompt
                 try {
                     const response = await fetch('/create-prompt', {
                         method: 'POST',
@@ -202,13 +209,14 @@
                         },
                         body: JSON.stringify({ prompt: promptInput.value })
                     });
-                    
+
                     const data = await response.json();
                     if (data.prompt) {
+                        // Put the new prompt into the textarea
                         promptInput.value = data.prompt;
+                        // Switch mode to "generate_image"
                         document.getElementById('modeGenerate').checked = true;
-                        // Update button text and reset spinner state
-                        const btn = document.getElementById('generate-btn');
+                        // Reset button/spinner
                         btn.disabled = false;
                         btn.querySelector('.spinner-border').classList.add('d-none');
                         updateButtonText();
@@ -221,10 +229,14 @@
                     btn.innerHTML = 'Generate Image';
                 }
             } else {
-                // For image generation, let the form submit normally but show loading state
+                // For generating the image, let the form submit normally,
+                // but wait a moment so the spinner can be visible
+                e.preventDefault();
                 btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Generating Image...';
-                // Don't disable the button here since we want the form to submit
-                return true;
+                
+                setTimeout(() => {
+                    e.target.submit();
+                }, 200);  // 200ms delay to show spinner
             }
         });
     </script>
