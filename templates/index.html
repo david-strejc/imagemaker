@@ -37,8 +37,18 @@
                                     placeholder="Describe the image you want to generate..."
                                     required></textarea>
                         </div>
+                        <div class="mb-3">
+                            <select class="form-select bg-dark text-light" name="aspect_ratio" required>
+                                <option value="1:1">Square (1:1)</option>
+                                <option value="4:3">Standard (4:3)</option>
+                                <option value="3:2" selected>Classic (3:2)</option>
+                                <option value="16:9">Widescreen (16:9)</option>
+                                <option value="9:16">Portrait (9:16)</option>
+                            </select>
+                        </div>
                         <div class="d-grid">
-                            <button type="submit" class="btn btn-primary btn-lg">
+                            <button type="submit" class="btn btn-primary btn-lg" id="generate-btn">
+                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                                 Generate Image
                             </button>
                         </div>
@@ -72,6 +82,14 @@
         var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
             return new bootstrap.Tooltip(tooltipTriggerEl)
         })
+
+        // Handle form submission and show loading spinner
+        document.querySelector('form').addEventListener('submit', function() {
+            const btn = document.getElementById('generate-btn');
+            btn.disabled = true;
+            btn.querySelector('.spinner-border').classList.remove('d-none');
+            btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Generating...';
+        });
     </script>
 </body>
 </html>
