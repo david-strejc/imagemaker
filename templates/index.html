@@ -166,6 +166,7 @@
             const btn = document.getElementById('generate-btn');
             const mode = document.querySelector('input[name="mode"]:checked').value;
             btn.innerHTML = `<span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span> ${mode === 'create_prompt' ? 'Create Prompt' : 'Generate Image'}`;
+            btn.disabled = false; // Ensure button is enabled when switching modes
         };
 
         // Add event listeners to radio buttons
@@ -211,7 +212,7 @@
                     btn.innerHTML = 'Generate Image';
                 }
             } else {
-                btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Generating...';
+                btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Generating Image...';
             }
         });
     </script>
