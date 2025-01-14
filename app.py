@@ -111,11 +111,10 @@ def index():
     start = (page - 1) * per_page
     end = start + per_page
     images = Pagination(
-        query=None,
+        items=all_images[start:end],
         page=page,
         per_page=per_page,
-        total=total,
-        items=all_images[start:end]
+        total=total
     )
     
     return render_template('index.html', images=images)
