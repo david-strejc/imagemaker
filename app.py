@@ -1,0 +1,64 @@
+from flask import Flask, render_template, request, redirect, url_for
+import replicate
+import os
+import re
+from datetime import datetime
+from werkzeug.utils import secure_filename
+
+app = Flask(__name__)
+app.config['UPLOAD_FOLDER'] = 'static/images'
+app.config['ALLOWED_EXTENSIONS'] = {'jpg', 'jpeg', 'png'}
+
+# Ensure upload folder exists
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
+def sanitize_filename(prompt):
+    """Sanitize prompt to create safe filename"""
+    # Remove special characters and limit length
+    sanitized = re.sub(r'[^\w\-_\. ]', '_', prompt)[:50]
+    # Add timestamp for uniqueness
+    timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
+    return f"{sanitized}_{timestamp}.jpg"
+
+@app.route('/', methods=['GET', 'POST'])
+def index():
+    if request.method == 'POST':
+        prompt = request.form.get('prompt')
+        if prompt:
+            # Generate image using Replicate
+            output = replicate.run(
+                "black-forest-labs/flux-1.1-pro-ultra",
+                input={
+                    "raw": False,
+                    "prompt": prompt,
+                    "aspect_ratio": "3:2",
+                    "output_format": "jpg",
+                    "safety_tolerance": 2,
+                    "image_prompt_strength": 0.1
+                }
+            )
+            
+            # Save the image
+            filename = sanitize_filename(prompt)
+            image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            
+            # Download and save the image (you'll need to implement this)
+            # For now, we'll just store the URL
+            with open(image_path, 'wb') as f:
+                f.write(requests.get(output[0]).content)
+            
+            return redirect(url_for('index'))
+    
+    # Get list of generated images
+    images = []
+    for filename in os.listdir(app.config['UPLOAD_FOLDER']):
+        if filename.lower().endswith(('.jpg', '.jpeg', '.png')):
+            images.append({
+                'url': url_for('static', filename=f"images/{filename}"),
+                'prompt': ' '.join(filename.split('_')[:-1])  # Extract original prompt
+            })
+    
+    return render_template('index.html', images=images)
+
+if __name__ == '__main__':
+    app.run(debug=True)
