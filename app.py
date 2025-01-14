@@ -28,7 +28,7 @@ def index():
         if prompt:
             # Generate image using Replicate
             output = replicate.run(
-                "stability-ai/sdxl:c221b2b8ef527988fb59bf24a8b97c4561f1c671f73bd389f866bfb27c061316",
+                "black-forest-labs/flux-1.1-pro-ultra",
                 input={
                     "raw": False,
                     "prompt": prompt,
