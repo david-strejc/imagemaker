@@ -43,10 +43,9 @@ def index():
             filename = sanitize_filename(prompt)
             image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
             
-            # Download and save the image (you'll need to implement this)
-            # For now, we'll just store the URL
+            # Download and save the image from FileOutput object
             with open(image_path, 'wb') as f:
-                f.write(requests.get(output[0]).content)
+                f.write(output.read())
             
             return redirect(url_for('index'))
     
