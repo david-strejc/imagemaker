@@ -84,7 +84,7 @@ def create_prompt():
             messages=[
                 {
                     "role": "user", 
-                    "content": f"Create a detailed and descriptive prompt for an AI image generator based on this input: {user_prompt}. The prompt should be vivid, descriptive, and optimized for generating high-quality images. Include details about style, composition, lighting, and any other relevant artistic elements."
+                    "content": f"Create a detailed and descriptive prompt for an AI image generator based on this input: {user_prompt}. IMPORTANT - ONLY RESPOND WITH PROMPT ITSELF. The prompt should be vivid, descriptive, and optimized for generating high-quality images. Include details about style, composition, lighting, and any other relevant artistic elements."
                 }
             ]
         )
