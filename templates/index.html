@@ -66,6 +66,13 @@
                                      class="card-img-top"
                                      data-bs-toggle="tooltip" 
                                      title="{{ image.prompt }}">
+                                <div class="card-body text-center">
+                                    <a href="{{ image.url }}" 
+                                       target="_blank" 
+                                       class="btn btn-sm btn-outline-light mt-2">
+                                        View Original
+                                    </a>
+                                </div>
                             </div>
                         </div>
                         {% endfor %}
