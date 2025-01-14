@@ -1,5 +1,11 @@
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 import math
+import anthropic
+from dotenv import load_dotenv
+import os
+
+# Load environment variables
+load_dotenv()
 
 class Pagination:
     """Simple pagination class"""
@@ -61,6 +67,31 @@ def sanitize_filename(prompt):
     # Add timestamp for uniqueness
     timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
     return f"{sanitized}_{timestamp}.jpg"
+
+@app.route('/create-prompt', methods=['POST'])
+def create_prompt():
+    data = request.get_json()
+    user_prompt = data.get('prompt', '')
+    
+    client = anthropic.Anthropic(
+        api_key=os.getenv('ANTHROPIC_API_KEY')
+    )
+    
+    try:
+        message = client.messages.create(
+            model="claude-3-5-sonnet-20241022",
+            max_tokens=1024,
+            messages=[
+                {
+                    "role": "user", 
+                    "content": f"Create a detailed and descriptive prompt for an AI image generator based on this input: {user_prompt}. The prompt should be vivid, descriptive, and optimized for generating high-quality images. Include details about style, composition, lighting, and any other relevant artistic elements."
+                }
+            ]
+        )
+        return jsonify({'prompt': message.content[0].text})
+    except Exception as e:
+        print(f"Error generating prompt: {e}")
+        return jsonify({'error': str(e)}), 500
 
 @app.route('/', methods=['GET', 'POST'])
 def index():

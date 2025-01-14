@@ -48,8 +48,19 @@
                     <h1 class="text-center mb-4">AI Image Generator</h1>
                     <form method="POST">
                         <div class="mb-3">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="mode" id="modePrompt" value="create_prompt" checked>
+                                <label class="form-check-label" for="modePrompt">Create Prompt</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="mode" id="modeGenerate" value="generate_image">
+                                <label class="form-check-label" for="modeGenerate">Generate Image</label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
                             <textarea class="form-control bg-dark text-light" 
                                     name="prompt" 
+                                    id="promptInput"
                                     rows="3" 
                                     placeholder="Describe the image you want to generate..."
                                     required></textarea>
@@ -151,11 +162,42 @@
         })
 
         // Handle form submission and show loading spinner
-        document.querySelector('form').addEventListener('submit', function() {
+        document.querySelector('form').addEventListener('submit', async function(e) {
             const btn = document.getElementById('generate-btn');
+            const promptInput = document.getElementById('promptInput');
+            const mode = document.querySelector('input[name="mode"]:checked').value;
+            
             btn.disabled = true;
             btn.querySelector('.spinner-border').classList.remove('d-none');
-            btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Generating...';
+            
+            if (mode === 'create_prompt') {
+                e.preventDefault();
+                btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Creating Prompt...';
+                
+                try {
+                    const response = await fetch('/create-prompt', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({ prompt: promptInput.value })
+                    });
+                    
+                    const data = await response.json();
+                    if (data.prompt) {
+                        promptInput.value = data.prompt;
+                        document.getElementById('modeGenerate').checked = true;
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                } finally {
+                    btn.disabled = false;
+                    btn.querySelector('.spinner-border').classList.add('d-none');
+                    btn.innerHTML = 'Generate Image';
+                }
+            } else {
+                btn.innerHTML = btn.querySelector('.spinner-border').outerHTML + ' Generating...';
+            }
         });
     </script>
 </body>
