@@ -165,7 +165,11 @@
         const updateButtonText = () => {
             const btn = document.getElementById('generate-btn');
             const mode = document.querySelector('input[name="mode"]:checked').value;
-            btn.innerHTML = `<span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span> ${mode === 'create_prompt' ? 'Create Prompt' : 'Generate Image'}`;
+            const spinner = btn.querySelector('.spinner-border') || document.createElement('span');
+            spinner.className = 'spinner-border spinner-border-sm d-none';
+            spinner.setAttribute('role', 'status');
+            spinner.setAttribute('aria-hidden', 'true');
+            btn.innerHTML = spinner.outerHTML + ` ${mode === 'create_prompt' ? 'Create Prompt' : 'Generate Image'}`;
             btn.disabled = false; // Ensure button is enabled when switching modes
         };
 
@@ -203,6 +207,8 @@
                     if (data.prompt) {
                         promptInput.value = data.prompt;
                         document.getElementById('modeGenerate').checked = true;
+                        // Update button text after mode change
+                        updateButtonText();
                     }
                 } catch (error) {
                     console.error('Error:', error);
