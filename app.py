@@ -62,11 +62,11 @@ os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 def sanitize_filename(prompt):
     """Sanitize prompt to create safe filename"""
-    # Remove special characters and limit length
-    sanitized = re.sub(r'[^\w\-_\. ]', '_', prompt)[:50]
-    # Add timestamp for uniqueness
+    # Remove special characters and whitespace
+    sanitized = re.sub(r'[^\w\-_\.]', '_', prompt)[:50]
+    # Add timestamp first for sorting
     timestamp = datetime.now().strftime("%Y%m%d%H%M%S")
-    return f"{sanitized}_{timestamp}.jpg"
+    return f"{timestamp}_{sanitized}.jpg"
 
 @app.route('/create-prompt', methods=['POST'])
 def create_prompt():
@@ -125,17 +125,18 @@ def index():
     per_page = 12
     page = request.args.get('page', 1, type=int)
     
-    # Get list of generated images
+    # Get list of generated images sorted by timestamp
     all_images = []
-    for filename in os.listdir(app.config['UPLOAD_FOLDER']):
+    for filename in sorted(os.listdir(app.config['UPLOAD_FOLDER']), reverse=True):
         if filename.lower().endswith(('.jpg', '.jpeg', '.png')):
+            # Extract prompt from filename (remove timestamp and extension)
+            prompt_parts = filename.split('_')[1:]
+            prompt = ' '.join('_'.join(prompt_parts).split('.')[:-1])
+            
             all_images.append({
                 'url': url_for('static', filename=f"images/{filename}"),
-                'prompt': ' '.join(filename.split('_')[:-1])  # Extract original prompt
+                'prompt': prompt
             })
-    
-    # Reverse to show newest first
-    all_images.reverse()
     
     # Paginate the images
     total = len(all_images)
