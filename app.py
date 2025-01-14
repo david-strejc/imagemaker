@@ -98,8 +98,16 @@ def index():
     if request.method == 'POST':
         prompt = request.form.get('prompt')
         if prompt:
-            # Generate image using Replicate
+            # Get and validate aspect ratio
             aspect_ratio = request.form.get('aspect_ratio', '3:2')
+            valid_ratios = {'1:1', '4:3', '3:2', '16:9', '9:16'}
+            if aspect_ratio not in valid_ratios:
+                print(f"Warning: Invalid aspect ratio received: {aspect_ratio}")
+                aspect_ratio = '3:2'  # fallback to default
+            
+            print(f"Generating image with aspect ratio: {aspect_ratio}")
+            
+            # Generate image using Replicate
             output = replicate.run(
                 "black-forest-labs/flux-1.1-pro-ultra",
                 input={
@@ -112,8 +120,10 @@ def index():
                 }
             )
             
-            # Save the image
+            # Log the response and save the image
+            print(f"Replicate response type: {type(output)}")
             filename = sanitize_filename(prompt)
+            print(f"Saving image as: {filename}")
             image_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
             
             # Download and save the image from FileOutput object
