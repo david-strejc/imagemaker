@@ -1,0 +1,35 @@
+.aider*
+.env
+
+# Node modules
+node_modules/
+nodejs-app/node_modules/
+nodejs-app/client/node_modules/
+
+# Generated images
+nodejs-app/public/images/*.jpg
+nodejs-app/public/images/*.jpeg
+nodejs-app/public/images/*.png
+nodejs-app/public/images/*.gif
+nodejs-app/public/images/*.webp
+
+# Build outputs
+nodejs-app/client/dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/

@@ -1,0 +1,41 @@
+{
+  "name": "imagemaker-nodejs",
+  "version": "1.0.0",
+  "description": "AI Image Generator with Replicate and Gemini",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "dev:all": "concurrently \"npm run dev\" \"npm run client\""
+  },
+  "keywords": [
+    "ai",
+    "image-generation",
+    "replicate",
+    "gemini"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "@chakra-ui/react": "^3.17.1",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.9.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "framer-motion": "^12.18.0",
+    "multer": "^2.0.2",
+    "react-icons": "^5.5.0",
+    "replicate": "^1.4.0",
+    "sharp": "^0.34.5"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
