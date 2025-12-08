@@ -74,23 +74,35 @@ export const generateWithGemini = async ({ prompt, aspectRatio = '16:9', referen
   if (!config.geminiKey) throw new Error('GEMINI_API_KEY is not configured')
   const safeAspect = VALID_RATIOS.includes(aspectRatio) ? aspectRatio : '16:9'
 
-  const model = geminiClient.getGenerativeModel({
-    model: 'gemini-3-pro-image-preview',
-    generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },
-  })
-
-  const parts = []
+  // Build contents array
+  const contents = []
   if (referenceImage) {
     const base64 = referenceImage.replace(/^data:image\/\w+;base64,/, '')
-    parts.push({ inlineData: { mimeType: 'image/jpeg', data: base64 } })
-    parts.push({ text: `Using the provided reference image as style inspiration, generate a new image with aspect ratio ${safeAspect}. ${prompt}` })
+    contents.push({
+      inlineData: { mimeType: 'image/jpeg', data: base64 },
+    })
+    contents.push(`Using the provided reference image as style inspiration, generate a new high-resolution image. ${prompt}`)
   } else {
-    parts.push({ text: `Generate an image with aspect ratio ${safeAspect}. ${prompt}` })
+    contents.push(prompt)
   }
 
-  const result = await model.generateContent(parts)
-  const response = await result.response
-  const imagePart = response.candidates?.[0]?.content?.parts?.find((part) => part.inlineData?.mimeType?.startsWith('image/'))
+  // Use new @google/genai SDK with imageConfig for 4K resolution
+  const response = await geminiClient.models.generateContent({
+    model: 'gemini-3-pro-image-preview',
+    contents,
+    config: {
+      responseModalities: ['TEXT', 'IMAGE'],
+      imageConfig: {
+        aspectRatio: safeAspect,
+        imageSize: '4K',
+      },
+    },
+  })
+
+  // Find image part in response
+  const imagePart = response.candidates?.[0]?.content?.parts?.find(
+    (part) => part.inlineData?.mimeType?.startsWith('image/')
+  )
   if (!imagePart) throw new Error('No image generated')
 
   const buffer = Buffer.from(imagePart.inlineData.data, 'base64')
