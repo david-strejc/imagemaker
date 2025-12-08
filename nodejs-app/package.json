@@ -2,11 +2,11 @@
   "name": "imagemaker-nodejs",
   "version": "1.0.0",
   "description": "AI Image Generator with Replicate and Gemini",
-  "main": "server.js",
+  "main": "src/server.js",
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
     "client": "cd client && npm run dev",
     "build": "cd client && npm run build",
     "dev:all": "concurrently \"npm run dev\" \"npm run client\""

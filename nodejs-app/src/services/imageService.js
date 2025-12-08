@@ -1,0 +1,111 @@
+import fs from 'fs/promises'
+import path from 'path'
+import sharp from 'sharp'
+import { replicateClient, geminiClient } from '../lib/clients.js'
+import { config } from '../config/env.js'
+import { ensureDir, sanitizeFilename } from '../utils/files.js'
+
+const VALID_RATIOS = ['1:1', '4:3', '3:2', '16:9', '9:16', '2:3', '3:4', '4:5', '5:4', '21:9']
+
+const toBuffer = async (output) => {
+  // Replicate may return URL, FileOutput (with stream), or list; normalize to Buffer
+  if (!output) throw new Error('Empty output from model')
+  if (typeof output === 'string') {
+    const response = await fetch(output)
+    if (!response.ok) throw new Error('Failed to download generated image')
+    return Buffer.from(await response.arrayBuffer())
+  }
+  if (typeof output?.read === 'function') {
+    const chunk = output.read()
+    if (!chunk) throw new Error('Image stream empty')
+    return Buffer.from(chunk)
+  }
+  if (Array.isArray(output)) {
+    return toBuffer(output[0])
+  }
+  throw new Error('Unknown output format from model')
+}
+
+const createCompressedVersion = async (filepath) => {
+  const ext = path.extname(filepath)
+  const baseName = path.basename(filepath, ext)
+  const dir = path.dirname(filepath)
+  const compressedPath = path.join(dir, `${baseName}_compressed.jpg`)
+
+  await sharp(filepath).jpeg({ quality: 80, mozjpeg: true }).toFile(compressedPath)
+  return compressedPath
+}
+
+export const generateWithReplicate = async ({ prompt, aspectRatio }) => {
+  if (!prompt) throw new Error('Prompt is required')
+  if (!config.replicateToken) throw new Error('REPLICATE_API_TOKEN is not configured')
+  const safeAspect = VALID_RATIOS.includes(aspectRatio) ? aspectRatio : '3:2'
+
+  const output = await replicateClient.run(config.replicateModel, {
+    input: {
+      raw: false,
+      prompt,
+      aspect_ratio: safeAspect,
+      output_format: 'jpg',
+      safety_tolerance: 2,
+      image_prompt_strength: 0.1,
+    },
+  })
+
+  const buffer = await toBuffer(output)
+  await ensureDir(config.uploadDir)
+  const filename = sanitizeFilename(prompt)
+  const filepath = path.join(config.uploadDir, filename)
+  await fs.writeFile(filepath, buffer)
+  await createCompressedVersion(filepath)
+
+  return {
+    filename,
+    url: `/images/${filename}`,
+    compressedUrl: `/images/${filename.replace('.jpg', '_compressed.jpg')}`,
+    model: 'replicate',
+    prompt,
+    aspectRatio: safeAspect,
+  }
+}
+
+export const generateWithGemini = async ({ prompt, aspectRatio = '16:9', referenceImage }) => {
+  if (!prompt) throw new Error('Prompt is required')
+  if (!config.geminiKey) throw new Error('GEMINI_API_KEY is not configured')
+  const safeAspect = VALID_RATIOS.includes(aspectRatio) ? aspectRatio : '16:9'
+
+  const model = geminiClient.getGenerativeModel({
+    model: 'gemini-3-pro-image-preview',
+    generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },
+  })
+
+  const parts = []
+  if (referenceImage) {
+    const base64 = referenceImage.replace(/^data:image\/\w+;base64,/, '')
+    parts.push({ inlineData: { mimeType: 'image/jpeg', data: base64 } })
+    parts.push({ text: `Using the provided reference image as style inspiration, generate a new image with aspect ratio ${safeAspect}. ${prompt}` })
+  } else {
+    parts.push({ text: `Generate an image with aspect ratio ${safeAspect}. ${prompt}` })
+  }
+
+  const result = await model.generateContent(parts)
+  const response = await result.response
+  const imagePart = response.candidates?.[0]?.content?.parts?.find((part) => part.inlineData?.mimeType?.startsWith('image/'))
+  if (!imagePart) throw new Error('No image generated')
+
+  const buffer = Buffer.from(imagePart.inlineData.data, 'base64')
+  await ensureDir(config.uploadDir)
+  const filename = sanitizeFilename(prompt)
+  const filepath = path.join(config.uploadDir, filename)
+  await fs.writeFile(filepath, buffer)
+  await createCompressedVersion(filepath)
+
+  return {
+    filename,
+    url: `/images/${filename}`,
+    compressedUrl: `/images/${filename.replace('.jpg', '_compressed.jpg')}`,
+    model: 'gemini',
+    prompt,
+    aspectRatio: safeAspect,
+  }
+}
