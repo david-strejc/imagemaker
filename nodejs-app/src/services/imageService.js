@@ -26,15 +26,23 @@ const toBuffer = async (output) => {
   throw new Error('Unknown output format from model')
 }
 
-const createCompressedVersion = async (filepath) => {
+// Create thumbnail (FullHD equivalent - max 1920px on longest side)
+const createThumbnail = async (filepath) => {
   const ext = path.extname(filepath)
   const baseName = path.basename(filepath, ext)
   const dir = path.dirname(filepath)
-  const compressedPath = path.join(dir, `${baseName}_compressed.jpg`)
+  const thumbnailPath = path.join(dir, `${baseName}_thumb.jpg`)
 
-  await sharp(filepath).jpeg({ quality: 80, mozjpeg: true }).toFile(compressedPath)
-  return compressedPath
+  // Resize to max 1920px on longest side while maintaining aspect ratio
+  await sharp(filepath)
+    .resize(1920, 1920, { fit: 'inside', withoutEnlargement: true })
+    .jpeg({ quality: 85, mozjpeg: true })
+    .toFile(thumbnailPath)
+  return thumbnailPath
 }
+
+// Alias for backward compatibility
+const createCompressedVersion = createThumbnail
 
 export const generateWithReplicate = async ({ prompt, aspectRatio }) => {
   if (!prompt) throw new Error('Prompt is required')
@@ -59,10 +67,13 @@ export const generateWithReplicate = async ({ prompt, aspectRatio }) => {
   await fs.writeFile(filepath, buffer)
   await createCompressedVersion(filepath)
 
+  const id = filename.match(/^(\d{14})/)?.[1] || null
+
   return {
+    id,
     filename,
     url: `/images/${filename}`,
-    compressedUrl: `/images/${filename.replace('.jpg', '_compressed.jpg')}`,
+    thumbnailUrl: `/images/${filename.replace('.jpg', '_thumb.jpg')}`,
     model: 'replicate',
     prompt,
     aspectRatio: safeAspect,
@@ -112,10 +123,13 @@ export const generateWithGemini = async ({ prompt, aspectRatio = '16:9', referen
   await fs.writeFile(filepath, buffer)
   await createCompressedVersion(filepath)
 
+  const id = filename.match(/^(\d{14})/)?.[1] || null
+
   return {
+    id,
     filename,
     url: `/images/${filename}`,
-    compressedUrl: `/images/${filename.replace('.jpg', '_compressed.jpg')}`,
+    thumbnailUrl: `/images/${filename.replace('.jpg', '_thumb.jpg')}`,
     model: 'gemini',
     prompt,
     aspectRatio: safeAspect,

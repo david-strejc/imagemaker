@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { enhancePrompt } from '../services/promptService.js'
+import { enhancePrompt, listPromptStyles } from '../services/promptService.js'
 
 const router = Router()
 
@@ -12,6 +12,11 @@ router.post('/enhance-prompt', async (req, res) => {
     console.error('Error enhancing prompt:', error)
     res.status(400).json({ error: error.message || 'Failed to enhance prompt' })
   }
+})
+
+router.get('/styles', (req, res) => {
+  const styles = listPromptStyles()
+  res.json({ styles })
 })
 
 export default router

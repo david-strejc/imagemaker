@@ -1,0 +1,25 @@
+{
+  "name": "imagemaker-mcp",
+  "version": "1.0.0",
+  "description": "MCP Server for Image Generator API",
+  "main": "dist/index.js",
+  "type": "module",
+  "bin": {
+    "imagemaker-mcp": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

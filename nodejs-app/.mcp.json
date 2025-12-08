@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "imagemaker": {
+      "command": "node",
+      "args": ["/home/david/Work/Programming/imagemaker/nodejs-app/imagemaker-mcp/dist/index.js"],
+      "env": {
+        "IMAGEMAKER_API_URL": "https://images.apertia.ai",
+        "IMAGEMAKER_AUTH_USER": "apertia",
+        "IMAGEMAKER_AUTH_PASS": "obrazkujeme88",
+        "IMAGEMAKER_DOWNLOAD_DIR": "/tmp/imagemaker-downloads"
+      }
+    }
+  }
+}
