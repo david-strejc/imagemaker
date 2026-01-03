@@ -1,0 +1,715 @@
+{
+  "success": [
+    {
+      "name": "tile-garage-sectional.webp",
+      "prompt": "Modern white sectional garage door on minimalist house facade, front view, clean architectural photography, soft natural lighting, subtle shadows",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210055958_modern_white_sectional_garage_door_on_minimalist_h.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-garage-sectional.webp"
+    },
+    {
+      "name": "tile-sectional-duo.webp",
+      "prompt": "Premium sectional door with woodgrain finish, modern residential setting, warm lighting, professional product photography",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060011_premium_sectional_door_with_woodgrain_finish_moder.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-sectional-duo.webp"
+    },
+    {
+      "name": "tile-sectional-easy.webp",
+      "prompt": "Simple white sectional garage door, budget-friendly appearance, clean lines, residential suburban setting",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060022_simple_white_sectional_garage_door_budgetfriendly_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-sectional-easy.webp"
+    },
+    {
+      "name": "tile-sectional-evo.webp",
+      "prompt": "High-end sectional door anthracite gray, contemporary architecture, sleek design, evening ambient lighting",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060035_highend_sectional_door_anthracite_gray_contemporar.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-sectional-evo.webp"
+    },
+    {
+      "name": "tile-sectional-mini.webp",
+      "prompt": "Compact sectional door for small garage, space-efficient design, urban setting, bright daylight",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060047_compact_sectional_door_for_small_garage_spaceeffic.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-sectional-mini.webp"
+    },
+    {
+      "name": "tile-sectional-trend.webp",
+      "prompt": "Trendy sectional door with modern color, stylish residential facade, design-focused photography",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060101_trendy_sectional_door_with_modern_color_stylish_re.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-sectional-trend.webp"
+    },
+    {
+      "name": "tile-industrial-basic.webp",
+      "prompt": "Industrial sectional door, warehouse setting, gray metal finish, functional design, industrial photography",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060112_industrial_sectional_door_warehouse_setting_gray_m.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-industrial-basic.webp"
+    },
+    {
+      "name": "tile-industrial-plus.webp",
+      "prompt": "Heavy-duty industrial door with windows, factory building, robust construction, professional industrial shot",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060123_heavyduty_industrial_door_with_windows_factory_bui.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-industrial-plus.webp"
+    },
+    {
+      "name": "tile-swing-door.webp",
+      "prompt": "Aluminum swing door, commercial entrance, glass panels, modern office building",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060137_aluminum_swing_door_commercial_entrance_glass_pane.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-swing-door.webp"
+    },
+    {
+      "name": "tile-swing-gate.webp",
+      "prompt": "Double swing gate, residential driveway, elegant design, garden setting",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060150_double_swing_gate_residential_driveway_elegant_des.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-swing-gate.webp"
+    },
+    {
+      "name": "tile-swing-folding.webp",
+      "prompt": "Folding swing gate 2+1 configuration, space-saving design, driveway application",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060203_folding_swing_gate_21_configuration_spacesaving_de.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-swing-folding.webp"
+    },
+    {
+      "name": "tile-sliding-gate.webp",
+      "prompt": "Horizontal sliding gate, modern villa entrance, clean lines, automated system",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060215_horizontal_sliding_gate_modern_villa_entrance_clea.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-sliding-gate.webp"
+    },
+    {
+      "name": "tile-automatic-door.webp",
+      "prompt": "Automatic glass sliding door, commercial entrance, sensor-activated, retail/office setting",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060228_automatic_glass_sliding_door_commercial_entrance_s.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-automatic-door.webp"
+    },
+    {
+      "name": "tile-rolling-door.webp",
+      "prompt": "Rolling shutter door, security application, compact storage, industrial/commercial",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060240_rolling_shutter_door_security_application_compact_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-rolling-door.webp"
+    },
+    {
+      "name": "tile-other-gates.webp",
+      "prompt": "Generic gate/door abstract, versatile design elements, neutral presentation",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060252_generic_gatedoor_abstract_versatile_design_element.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-other-gates.webp"
+    },
+    {
+      "name": "tile-other-products.webp",
+      "prompt": "Miscellaneous door accessories and components, product collage style",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "Product Family Tiles (Entry Page)",
+      "sourceFile": "20251210060309_miscellaneous_door_accessories_and_components_prod.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/tile-other-products.webp"
+    },
+    {
+      "name": "color-ral9016-white.webp",
+      "prompt": "Flat solid color #F7F7F7 RAL9016 traffic white, subtle shadow edge",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060321_flat_solid_color_f7f7f7_ral9016_traffic_white_subt.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-ral9016-white.webp"
+    },
+    {
+      "name": "color-ral7016-anthracite.webp",
+      "prompt": "Flat solid color #383E42 RAL7016 anthracite gray, subtle shadow edge",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060331_flat_solid_color_383e42_ral7016_anthracite_gray_su.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-ral7016-anthracite.webp"
+    },
+    {
+      "name": "color-ral8014-brown.webp",
+      "prompt": "Flat solid color #4A3526 RAL8014 sepia brown, subtle shadow edge",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060343_flat_solid_color_4a3526_ral8014_sepia_brown_subtle.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-ral8014-brown.webp"
+    },
+    {
+      "name": "color-ral9006-silver.webp",
+      "prompt": "Flat solid color #A1A1A0 RAL9006 white aluminum, subtle metallic hint",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060356_flat_solid_color_a1a1a0_ral9006_white_aluminum_sub.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-ral9006-silver.webp"
+    },
+    {
+      "name": "color-ral7035-lightgray.webp",
+      "prompt": "Flat solid color #C5C7C4 RAL7035 light gray, subtle shadow edge",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060408_flat_solid_color_c5c7c4_ral7035_light_gray_subtle_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-ral7035-lightgray.webp"
+    },
+    {
+      "name": "color-ral3000-red.webp",
+      "prompt": "Flat solid color #A72920 RAL3000 flame red, subtle shadow edge",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060418_flat_solid_color_a72920_ral3000_flame_red_subtle_s.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-ral3000-red.webp"
+    },
+    {
+      "name": "color-ral5010-blue.webp",
+      "prompt": "Flat solid color #004F7C RAL5010 gentian blue, subtle shadow edge",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060431_flat_solid_color_004f7c_ral5010_gentian_blue_subtl.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-ral5010-blue.webp"
+    },
+    {
+      "name": "color-ral6005-green.webp",
+      "prompt": "Flat solid color #0F4336 RAL6005 moss green, subtle shadow edge",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060442_flat_solid_color_0f4336_ral6005_moss_green_subtle_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-ral6005-green.webp"
+    },
+    {
+      "name": "color-custom-ral.webp",
+      "prompt": "Rainbow gradient circle or color wheel, \"custom RAL\" indicator, paint palette style",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Color Swatches (RAL Basic Colors)",
+      "sourceFile": "20251210060459_rainbow_gradient_circle_or_color_wheel_custom_ral_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/color-custom-ral.webp"
+    },
+    {
+      "name": "wood-golden-oak.webp",
+      "prompt": "Golden oak wood texture, warm honey tones, natural grain pattern, laminate finish",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060511_golden_oak_wood_texture_warm_honey_tones_natural_g.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/wood-golden-oak.webp"
+    },
+    {
+      "name": "wood-dark-oak.webp",
+      "prompt": "Dark oak wood texture, rich brown tones, prominent grain, laminate finish",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060528_dark_oak_wood_texture_rich_brown_tones_prominent_g.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/wood-dark-oak.webp"
+    },
+    {
+      "name": "wood-walnut.webp",
+      "prompt": "Walnut wood texture, deep brown with subtle purple undertones, fine grain",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060540_walnut_wood_texture_deep_brown_with_subtle_purple_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/wood-walnut.webp"
+    },
+    {
+      "name": "wood-mahogany.webp",
+      "prompt": "Mahogany wood texture, reddish-brown, elegant grain pattern",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060554_mahogany_wood_texture_reddishbrown_elegant_grain_p.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/wood-mahogany.webp"
+    },
+    {
+      "name": "wood-winchester.webp",
+      "prompt": "Winchester oak texture, medium brown, rustic grain pattern",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060606_winchester_oak_texture_medium_brown_rustic_grain_p.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/wood-winchester.webp"
+    },
+    {
+      "name": "wood-anthracite-oak.webp",
+      "prompt": "Anthracite stained oak, dark gray wood grain, modern look",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060618_anthracite_stained_oak_dark_gray_wood_grain_modern.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/wood-anthracite-oak.webp"
+    },
+    {
+      "name": "wood-white-oak.webp",
+      "prompt": "Bleached white oak texture, pale cream, subtle grain",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060631_bleached_white_oak_texture_pale_cream_subtle_grain.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/wood-white-oak.webp"
+    },
+    {
+      "name": "wood-cherry.webp",
+      "prompt": "Cherry wood texture, warm reddish-brown, smooth grain",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060643_cherry_wood_texture_warm_reddishbrown_smooth_grain.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/wood-cherry.webp"
+    },
+    {
+      "name": "laminate-brushed-alu.webp",
+      "prompt": "Brushed aluminum texture, horizontal grain, metallic silver",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060655_brushed_aluminum_texture_horizontal_grain_metallic.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/laminate-brushed-alu.webp"
+    },
+    {
+      "name": "laminate-stainless.webp",
+      "prompt": "Stainless steel texture, fine brushed pattern, industrial look",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Wood & Laminate Finishes",
+      "sourceFile": "20251210060707_stainless_steel_texture_fine_brushed_pattern_indus.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/laminate-stainless.webp"
+    },
+    {
+      "name": "profile-smooth.webp",
+      "prompt": "Smooth flat panel surface, no grooves, clean minimal look, slight 3D angle",
+      "width": 400,
+      "height": 150,
+      "aspectRatio": "21:9",
+      "category": "Panel Surface Profiles",
+      "sourceFile": "20251210060719_smooth_flat_panel_surface_no_grooves_clean_minimal.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/profile-smooth.webp"
+    },
+    {
+      "name": "profile-center-groove.webp",
+      "prompt": "Panel with single center horizontal groove, sectional door style, 3D render",
+      "width": 400,
+      "height": 150,
+      "aspectRatio": "21:9",
+      "category": "Panel Surface Profiles",
+      "sourceFile": "20251210060731_panel_with_single_center_horizontal_groove_section.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/profile-center-groove.webp"
+    },
+    {
+      "name": "profile-lamella.webp",
+      "prompt": "Panel with multiple horizontal lamella grooves, ribbed pattern, 3D render",
+      "width": 400,
+      "height": 150,
+      "aspectRatio": "21:9",
+      "category": "Panel Surface Profiles",
+      "sourceFile": "20251210060743_panel_with_multiple_horizontal_lamella_grooves_rib.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/profile-lamella.webp"
+    },
+    {
+      "name": "profile-microgroove.webp",
+      "prompt": "Panel with fine microgroove texture, subtle horizontal lines, 3D render",
+      "width": 400,
+      "height": 150,
+      "aspectRatio": "21:9",
+      "category": "Panel Surface Profiles",
+      "sourceFile": "20251210060757_panel_with_fine_microgroove_texture_subtle_horizon.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/profile-microgroove.webp"
+    },
+    {
+      "name": "profile-cassette.webp",
+      "prompt": "Cassette/kashmir pattern panel, rectangular embossed sections, 3D render",
+      "width": 400,
+      "height": 150,
+      "aspectRatio": "21:9",
+      "category": "Panel Surface Profiles",
+      "sourceFile": "20251210060811_cassettekashmir_pattern_panel_rectangular_embossed.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/profile-cassette.webp"
+    },
+    {
+      "name": "window-rect-clear.webp",
+      "prompt": "Rectangular garage door window, white frame, clear glass, isolated on transparent",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Window Types",
+      "sourceFile": "20251210060822_rectangular_garage_door_window_white_frame_clear_g.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/window-rect-clear.webp"
+    },
+    {
+      "name": "window-rect-frosted.webp",
+      "prompt": "Rectangular garage door window, white frame, frosted/satinated glass, isolated",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Window Types",
+      "sourceFile": "20251210060833_rectangular_garage_door_window_white_frame_frosted.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/window-rect-frosted.webp"
+    },
+    {
+      "name": "window-rect-black.webp",
+      "prompt": "Rectangular garage door window, black frame, clear glass, modern style",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Window Types",
+      "sourceFile": "20251210060847_rectangular_garage_door_window_black_frame_clear_g.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/window-rect-black.webp"
+    },
+    {
+      "name": "window-square-steel.webp",
+      "prompt": "Square stainless steel frame window, industrial style, isolated",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Window Types",
+      "sourceFile": "20251210060858_square_stainless_steel_frame_window_industrial_sty.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/window-square-steel.webp"
+    },
+    {
+      "name": "window-round-steel.webp",
+      "prompt": "Round porthole window, stainless steel frame, nautical/industrial style",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Window Types",
+      "sourceFile": "20251210060911_round_porthole_window_stainless_steel_frame_nautic.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/window-round-steel.webp"
+    },
+    {
+      "name": "window-panoramic.webp",
+      "prompt": "Wide panoramic window strip, full-width garage door window, aluminum frame",
+      "width": 600,
+      "height": 150,
+      "aspectRatio": "21:9",
+      "category": "Window Types",
+      "sourceFile": "20251210060923_wide_panoramic_window_strip_fullwidth_garage_door_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/window-panoramic.webp"
+    },
+    {
+      "name": "window-grid.webp",
+      "prompt": "Window with decorative grid/muntins, traditional style, white frame",
+      "width": 300,
+      "height": 200,
+      "aspectRatio": "3:2",
+      "category": "Window Types",
+      "sourceFile": "20251210060935_window_with_decorative_gridmuntins_traditional_sty.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/window-grid.webp"
+    },
+    {
+      "name": "window-none.webp",
+      "prompt": "Simple \"X\" or \"no window\" icon, gray placeholder",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Window Types",
+      "sourceFile": "20251210060945_simple_x_or_no_window_icon_gray_placeholder.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/window-none.webp"
+    },
+    {
+      "name": "accessory-wicket-door.webp",
+      "prompt": "Integrated pedestrian wicket door in sectional gate, person-sized door cutout",
+      "width": 300,
+      "height": 400,
+      "aspectRatio": "3:4",
+      "category": "Door Accessories",
+      "sourceFile": "20251210060957_integrated_pedestrian_wicket_door_in_sectional_gat.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/accessory-wicket-door.webp"
+    },
+    {
+      "name": "accessory-handle-standard.webp",
+      "prompt": "Standard garage door handle, chrome/aluminum, isolated on white",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Door Accessories",
+      "sourceFile": "20251210061009_standard_garage_door_handle_chromealuminum_isolate.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/accessory-handle-standard.webp"
+    },
+    {
+      "name": "accessory-handle-industrial.webp",
+      "prompt": "Industrial heavy-duty door handle, black steel, robust design",
+      "width": 200,
+      "height": 200,
+      "aspectRatio": "1:1",
+      "category": "Door Accessories",
+      "sourceFile": "20251210061020_industrial_heavyduty_door_handle_black_steel_robus.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/accessory-handle-industrial.webp"
+    },
+    {
+      "name": "accessory-lock-cylinder.webp",
+      "prompt": "Door lock cylinder, security lock, chrome finish",
+      "width": 150,
+      "height": 150,
+      "aspectRatio": "1:1",
+      "category": "Door Accessories",
+      "sourceFile": "20251210061032_door_lock_cylinder_security_lock_chrome_finish.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/accessory-lock-cylinder.webp"
+    },
+    {
+      "name": "accessory-motor-ceiling.webp",
+      "prompt": "Ceiling-mounted garage door motor/opener, belt drive system",
+      "width": 400,
+      "height": 200,
+      "aspectRatio": "16:9",
+      "category": "Door Accessories",
+      "sourceFile": "20251210061044_ceilingmounted_garage_door_motoropener_belt_drive_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/accessory-motor-ceiling.webp"
+    },
+    {
+      "name": "accessory-motor-side.webp",
+      "prompt": "Side-mounted industrial door motor, chain drive system",
+      "width": 300,
+      "height": 300,
+      "aspectRatio": "1:1",
+      "category": "Door Accessories",
+      "sourceFile": "20251210061055_sidemounted_industrial_door_motor_chain_drive_syst.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/accessory-motor-side.webp"
+    },
+    {
+      "name": "accessory-remote.webp",
+      "prompt": "Garage door remote control, handheld transmitter, modern design",
+      "width": 150,
+      "height": 200,
+      "aspectRatio": "3:4",
+      "category": "Door Accessories",
+      "sourceFile": "20251210061107_garage_door_remote_control_handheld_transmitter_mo.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/accessory-remote.webp"
+    },
+    {
+      "name": "accessory-keypad.webp",
+      "prompt": "Wireless keypad for garage door, wall-mounted, numeric entry",
+      "width": 150,
+      "height": 250,
+      "aspectRatio": "9:16",
+      "category": "Door Accessories",
+      "sourceFile": "20251210061119_wireless_keypad_for_garage_door_wallmounted_numeri.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/accessory-keypad.webp"
+    },
+    {
+      "name": "preview-sectional-white-front.webp",
+      "prompt": "White sectional garage door, front view, residential setting, photorealistic render",
+      "width": 1200,
+      "height": 800,
+      "aspectRatio": "3:2",
+      "category": "Product Preview Renders (Configurator Main View)",
+      "sourceFile": "20251210061131_white_sectional_garage_door_front_view_residential.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/preview-sectional-white-front.webp"
+    },
+    {
+      "name": "preview-sectional-anthracite-front.webp",
+      "prompt": "Anthracite sectional garage door, front view, modern house, photorealistic",
+      "width": 1200,
+      "height": 800,
+      "aspectRatio": "3:2",
+      "category": "Product Preview Renders (Configurator Main View)",
+      "sourceFile": "20251210061144_anthracite_sectional_garage_door_front_view_modern.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/preview-sectional-anthracite-front.webp"
+    },
+    {
+      "name": "preview-sectional-woodgrain-front.webp",
+      "prompt": "Wood-look sectional garage door, golden oak finish, front view",
+      "width": 1200,
+      "height": 800,
+      "aspectRatio": "3:2",
+      "category": "Product Preview Renders (Configurator Main View)",
+      "sourceFile": "20251210061157_woodlook_sectional_garage_door_golden_oak_finish_f.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/preview-sectional-woodgrain-front.webp"
+    },
+    {
+      "name": "preview-industrial-gray-front.webp",
+      "prompt": "Industrial sectional door, gray, warehouse front view, functional",
+      "width": 1200,
+      "height": 800,
+      "aspectRatio": "3:2",
+      "category": "Product Preview Renders (Configurator Main View)",
+      "sourceFile": "20251210061208_industrial_sectional_door_gray_warehouse_front_vie.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/preview-industrial-gray-front.webp"
+    },
+    {
+      "name": "preview-swing-gate-white.webp",
+      "prompt": "Double swing gate, white, driveway view, residential",
+      "width": 1200,
+      "height": 800,
+      "aspectRatio": "3:2",
+      "category": "Product Preview Renders (Configurator Main View)",
+      "sourceFile": "20251210061221_double_swing_gate_white_driveway_view_residential.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/preview-swing-gate-white.webp"
+    },
+    {
+      "name": "preview-sliding-gate-anthracite.webp",
+      "prompt": "Sliding gate, anthracite, modern villa, side perspective",
+      "width": 1200,
+      "height": 800,
+      "aspectRatio": "3:2",
+      "category": "Product Preview Renders (Configurator Main View)",
+      "sourceFile": "20251210061234_sliding_gate_anthracite_modern_villa_side_perspect.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/preview-sliding-gate-anthracite.webp"
+    },
+    {
+      "name": "preview-automatic-door-glass.webp",
+      "prompt": "Automatic glass door, commercial entrance, front view",
+      "width": 1200,
+      "height": 800,
+      "aspectRatio": "3:2",
+      "category": "Product Preview Renders (Configurator Main View)",
+      "sourceFile": "20251210061247_automatic_glass_door_commercial_entrance_front_vie.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/preview-automatic-door-glass.webp"
+    },
+    {
+      "name": "icon-dimensions.webp",
+      "prompt": "Ruler/measurement icon, door dimensions indicator, simple line art",
+      "width": 100,
+      "height": 100,
+      "aspectRatio": "1:1",
+      "category": "UI Icons & Placeholders",
+      "sourceFile": "20251210061259_rulermeasurement_icon_door_dimensions_indicator_si.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/icon-dimensions.webp"
+    },
+    {
+      "name": "icon-color-picker.webp",
+      "prompt": "Paint bucket or color palette icon, color selection indicator",
+      "width": 100,
+      "height": 100,
+      "aspectRatio": "1:1",
+      "category": "UI Icons & Placeholders",
+      "sourceFile": "20251210061316_paint_bucket_or_color_palette_icon_color_selection.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/icon-color-picker.webp"
+    },
+    {
+      "name": "icon-configuration.webp",
+      "prompt": "Gear/settings icon, configuration step indicator",
+      "width": 100,
+      "height": 100,
+      "aspectRatio": "1:1",
+      "category": "UI Icons & Placeholders",
+      "sourceFile": "20251210061328_gearsettings_icon_configuration_step_indicator.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/icon-configuration.webp"
+    },
+    {
+      "name": "icon-price.webp",
+      "prompt": "Price tag or calculator icon, pricing indicator",
+      "width": 100,
+      "height": 100,
+      "aspectRatio": "1:1",
+      "category": "UI Icons & Placeholders",
+      "sourceFile": "20251210061341_price_tag_or_calculator_icon_pricing_indicator.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/icon-price.webp"
+    },
+    {
+      "name": "icon-transport.webp",
+      "prompt": "Delivery truck icon, transport options indicator",
+      "width": 100,
+      "height": 100,
+      "aspectRatio": "1:1",
+      "category": "UI Icons & Placeholders",
+      "sourceFile": "20251210061352_delivery_truck_icon_transport_options_indicator.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/icon-transport.webp"
+    },
+    {
+      "name": "placeholder-loading.webp",
+      "prompt": "Skeleton/shimmer placeholder, gray gradient, loading state",
+      "width": 800,
+      "height": 600,
+      "aspectRatio": "4:3",
+      "category": "UI Icons & Placeholders",
+      "sourceFile": "20251210061404_skeletonshimmer_placeholder_gray_gradient_loading_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/placeholder-loading.webp"
+    },
+    {
+      "name": "placeholder-error.webp",
+      "prompt": "Broken image icon, error state fallback, subtle red tint",
+      "width": 400,
+      "height": 300,
+      "aspectRatio": "4:3",
+      "category": "UI Icons & Placeholders",
+      "sourceFile": "20251210061416_broken_image_icon_error_state_fallback_subtle_red_.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/placeholder-error.webp"
+    },
+    {
+      "name": "placeholder-no-image.webp",
+      "prompt": "\"No image available\" placeholder, camera with X, neutral gray",
+      "width": 400,
+      "height": 300,
+      "aspectRatio": "4:3",
+      "category": "UI Icons & Placeholders",
+      "sourceFile": "20251210061429_no_image_available_placeholder_camera_with_x_neutr.jpg",
+      "outputPath": "/home/david/Work/Programming/imagemaker/nodejs-app/public/placeholders/placeholder-no-image.webp"
+    }
+  ],
+  "failed": []
+}

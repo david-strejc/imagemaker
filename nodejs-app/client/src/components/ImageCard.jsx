@@ -97,7 +97,7 @@ export function ImageCard({ image, onDelete, onReuse }) {
         onMouseLeave={() => setShowPopup(false)}
       >
         <Image
-          src={image.compressedUrl || image.url}
+          src={image.thumbnailUrl || image.url}
           alt={image.prompt}
           position="absolute"
           top={0}
@@ -176,17 +176,17 @@ export function ImageCard({ image, onDelete, onReuse }) {
           >
             Original
           </Button>
-          {image.compressedUrl && (
+          {image.thumbnailUrl && (
             <Button
               size="sm"
               bg="rgba(34,197,94,0.9)"
               color="white"
               borderRadius="10px"
-              onClick={() => downloadImage(image.compressedUrl, `compressed_${image.filename}`)}
+              onClick={() => downloadImage(image.thumbnailUrl, `thumb_${image.filename}`)}
               _hover={{ bg: '#22C55E', transform: 'scale(1.05)' }}
               leftIcon={<FiDownload size={14} />}
             >
-              Compressed
+              Thumbnail
             </Button>
           )}
         </HStack>
@@ -206,7 +206,7 @@ export function ImageCard({ image, onDelete, onReuse }) {
           >
             <FiImage size={20} />
           </Box>
-          {image.compressedUrl && (
+          {image.thumbnailUrl && (
             <Box
               as="button"
               p={2}
@@ -214,8 +214,8 @@ export function ImageCard({ image, onDelete, onReuse }) {
               color="gray.500"
               _hover={{ color: 'gray.300', bg: 'rgba(255,255,255,0.05)' }}
               transition="all 0.2s"
-              onClick={() => downloadImage(image.compressedUrl, `compressed_${image.filename}`)}
-              title="Download Compressed"
+              onClick={() => downloadImage(image.thumbnailUrl, `thumb_${image.filename}`)}
+              title="Download Thumbnail"
             >
               <FiDownload size={20} />
             </Box>

@@ -8,20 +8,35 @@ import { ensureDir, sanitizeFilename } from '../utils/files.js'
 const VALID_RATIOS = ['1:1', '4:3', '3:2', '16:9', '9:16', '2:3', '3:4', '4:5', '5:4', '21:9']
 
 const toBuffer = async (output) => {
-  // Replicate may return URL, FileOutput (with stream), or list; normalize to Buffer
+  // Replicate may return URL, FileOutput (with stream/url), or list; normalize to Buffer
   if (!output) throw new Error('Empty output from model')
   if (typeof output === 'string') {
     const response = await fetch(output)
     if (!response.ok) throw new Error('Failed to download generated image')
     return Buffer.from(await response.arrayBuffer())
   }
+  if (Array.isArray(output)) {
+    return toBuffer(output[0])
+  }
+  // Handle FileOutput object (Replicate SDK v1.4+)
+  if (output?.constructor?.name === 'FileOutput') {
+    // FileOutput has url() method or toString() that returns the URL
+    const url = output.toString()
+    if (url && url.startsWith('http')) {
+      const response = await fetch(url)
+      if (!response.ok) throw new Error('Failed to download generated image')
+      return Buffer.from(await response.arrayBuffer())
+    }
+    // Try blob() method as fallback
+    if (typeof output.blob === 'function') {
+      const blob = await output.blob()
+      return Buffer.from(await blob.arrayBuffer())
+    }
+  }
   if (typeof output?.read === 'function') {
     const chunk = output.read()
     if (!chunk) throw new Error('Image stream empty')
     return Buffer.from(chunk)
-  }
-  if (Array.isArray(output)) {
-    return toBuffer(output[0])
   }
   throw new Error('Unknown output format from model')
 }
