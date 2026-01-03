@@ -62,7 +62,7 @@ NODE_ENV=production
 
 ```
 imagemaker/
-├── nodejs-app/
+├── nodejs-app/              # Backend + Frontend
 │   ├── src/
 │   │   ├── routes/          # API endpoints
 │   │   ├── services/        # Image generation logic
@@ -71,9 +71,11 @@ imagemaker/
 │   ├── client/              # React frontend
 │   │   └── src/
 │   │       └── components/  # UI components
-│   ├── public/
-│   │   └── images/          # Generated images
-│   └── imagemaker-mcp/      # MCP server for Claude Code
+│   └── public/
+│       └── images/          # Generated images
+├── imagemaker-mcp/          # MCP server for Claude Code
+│   ├── src/                 # TypeScript source
+│   └── dist/                # Built JS
 └── README.md
 ```
 
@@ -130,7 +132,7 @@ Enable AI-assisted image generation directly from Claude Code.
 ### Setup
 
 ```bash
-cd nodejs-app/imagemaker-mcp
+cd imagemaker-mcp
 npm install && npm run build
 ```
 
@@ -141,7 +143,7 @@ Add to `~/.claude/mcp_servers.json`:
   "mcpServers": {
     "imagemaker": {
       "command": "node",
-      "args": ["/path/to/imagemaker-mcp/dist/index.js"],
+      "args": ["/path/to/imagemaker/imagemaker-mcp/dist/index.js"],
       "env": {
         "IMAGEMAKER_API_URL": "http://localhost:35353",
         "IMAGEMAKER_AUTH_USER": "user",
@@ -152,7 +154,21 @@ Add to `~/.claude/mcp_servers.json`:
 }
 ```
 
-See [imagemaker-mcp/README.md](nodejs-app/imagemaker-mcp/README.md) for full documentation.
+### Available MCP Tools
+
+| Tool | Description |
+|------|-------------|
+| `generate_image` | Generate 4K images with Gemini or Flux |
+| `enhance_prompt` | AI-powered prompt optimization |
+| `list_images` | Browse gallery with search |
+| `get_image` | Get image details |
+| `download_image` | Download to local filesystem |
+| `upload_image` | Upload reference images |
+| `delete_image` | Remove images |
+| `list_models` | Available AI models |
+| `list_styles` | Prompt enhancement styles |
+
+See [imagemaker-mcp/README.md](imagemaker-mcp/README.md) for full documentation.
 
 ## Deployment
 

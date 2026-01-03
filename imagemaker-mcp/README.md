@@ -18,16 +18,25 @@ This MCP server connects Claude Code to an ImageMaker backend API, giving you th
 Before installing, you need:
 
 1. **Node.js 20+** installed
-2. **An ImageMaker backend API** running (this MCP server is a client, not the image generation server itself)
+2. **An ImageMaker backend API** running (see [main README](../README.md) for backend setup)
 3. **API credentials** (username/password for Basic Auth to the backend)
 
 ## Installation
 
-### Step 1: Clone and Build
+### Step 1: Build
 
 ```bash
-git clone https://gitlab.apertia.cz/dstrejc/imagemaker-mcp.git
+# From the imagemaker repo root
 cd imagemaker-mcp
+npm install
+npm run build
+```
+
+Or standalone:
+
+```bash
+git clone https://github.com/david-strejc/imagemaker.git
+cd imagemaker/imagemaker-mcp
 npm install
 npm run build
 ```
@@ -270,6 +279,81 @@ This MCP server expects a backend API with these endpoints:
 | POST | `/api/upload` | Upload image |
 | DELETE | `/api/images/:filename` | Delete image |
 | GET | `/images/:filename` | Serve image files |
+
+## Deployment
+
+### Quick Deploy Config
+
+For a production ImageMaker backend at `https://images.example.com`:
+
+**~/.claude/mcp_servers.json:**
+```json
+{
+  "mcpServers": {
+    "imagemaker": {
+      "command": "node",
+      "args": ["/opt/imagemaker-mcp/dist/index.js"],
+      "env": {
+        "IMAGEMAKER_API_URL": "https://images.example.com",
+        "IMAGEMAKER_AUTH_USER": "api_user",
+        "IMAGEMAKER_AUTH_PASS": "secure_password",
+        "IMAGEMAKER_DOWNLOAD_DIR": "~/Downloads/imagemaker"
+      }
+    }
+  }
+}
+```
+
+### Deploy to Server
+
+If you want the MCP server available system-wide:
+
+```bash
+# Clone to /opt
+sudo git clone https://github.com/david-strejc/imagemaker.git /opt/imagemaker
+cd /opt/imagemaker/imagemaker-mcp
+sudo npm install
+sudo npm run build
+
+# Set permissions
+sudo chown -R $USER:$USER /opt/imagemaker/imagemaker-mcp
+```
+
+### Multiple Environments
+
+You can configure multiple ImageMaker backends:
+
+```json
+{
+  "mcpServers": {
+    "imagemaker-prod": {
+      "command": "node",
+      "args": ["/opt/imagemaker-mcp/dist/index.js"],
+      "env": {
+        "IMAGEMAKER_API_URL": "https://images.example.com",
+        "IMAGEMAKER_AUTH_USER": "prod_user",
+        "IMAGEMAKER_AUTH_PASS": "prod_pass"
+      }
+    },
+    "imagemaker-dev": {
+      "command": "node",
+      "args": ["/opt/imagemaker-mcp/dist/index.js"],
+      "env": {
+        "IMAGEMAKER_API_URL": "http://localhost:35353",
+        "IMAGEMAKER_AUTH_USER": "dev_user",
+        "IMAGEMAKER_AUTH_PASS": "dev_pass"
+      }
+    }
+  }
+}
+```
+
+## Security Notes
+
+- **Never commit credentials** - Use environment variables in MCP config
+- **Use HTTPS** - Always use HTTPS for production API URLs
+- **Rotate passwords** - Change Basic Auth credentials regularly
+- **Limit access** - Use firewall rules to restrict API access
 
 ## License
 
