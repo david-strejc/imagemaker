@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Box, Flex } from '@chakra-ui/react'
+import { Box, Flex, IconButton, useDisclosure, useBreakpointValue } from '@chakra-ui/react'
+import { FiMenu } from 'react-icons/fi'
 import { Sidebar } from './components/Sidebar.jsx'
 import { GeneratePanel } from './components/GeneratePanel.jsx'
 import { GalleryPanel } from './components/GalleryPanel.jsx'
@@ -18,6 +19,8 @@ function App() {
   })
   const [isGenerating, setIsGenerating] = useState(false)
   const [isLoadingGallery, setIsLoadingGallery] = useState(false)
+  const { isOpen, onOpen, onClose } = useDisclosure()
+  const isMobile = useBreakpointValue({ base: true, md: false })
 
   const fetchImages = useCallback(async (page = 1) => {
     setIsLoadingGallery(true)
@@ -71,11 +74,40 @@ function App() {
     }
   }
 
+  const handleTabChange = (tab) => {
+    setActiveTab(tab)
+    onClose()
+  }
+
   return (
     <Flex minH="100vh" bg="linear-gradient(135deg, #0A0A12 0%, #12121A 50%, #0A0A12 100%)">
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      {/* Mobile hamburger button */}
+      {isMobile && (
+        <IconButton
+          icon={<FiMenu size={24} />}
+          aria-label="Open menu"
+          onClick={onOpen}
+          position="fixed"
+          top={4}
+          left={4}
+          zIndex={20}
+          bg="rgba(25,25,35,0.9)"
+          color="white"
+          borderRadius="12px"
+          border="1px solid rgba(255,255,255,0.1)"
+          _hover={{ bg: 'rgba(139,92,246,0.3)' }}
+        />
+      )}
 
-      <Box flex={1} overflowY="auto" minH="100vh">
+      <Sidebar
+        activeTab={activeTab}
+        setActiveTab={handleTabChange}
+        isOpen={isOpen}
+        onClose={onClose}
+        isMobile={isMobile}
+      />
+
+      <Box flex={1} overflowY="auto" minH="100vh" pt={isMobile ? '60px' : 0}>
         {activeTab === 'generate' && (
           <GeneratePanel
             onGenerate={handleGenerate}

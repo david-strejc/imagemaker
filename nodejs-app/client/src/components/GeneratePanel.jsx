@@ -141,24 +141,24 @@ export function GeneratePanel({
   }
 
   return (
-    <Box p={10} maxW="1200px" mx="auto">
-      <Box mb={8}>
-        <Text fontSize="4xl" fontWeight="bold" bgGradient="linear(to-r, white, gray.400)" bgClip="text" letterSpacing="-1px">
+    <Box p={{ base: 4, md: 6, lg: 10 }} maxW="1200px" mx="auto">
+      <Box mb={{ base: 5, md: 8 }}>
+        <Text fontSize={{ base: '2xl', md: '3xl', lg: '4xl' }} fontWeight="bold" bgGradient="linear(to-r, white, gray.400)" bgClip="text" letterSpacing="-1px">
           Create Image
         </Text>
-        <Text color="gray.500" mt={2}>
+        <Text color="gray.500" mt={2} fontSize={{ base: 'sm', md: 'md' }}>
           Transform your ideas into stunning visuals with AI
         </Text>
       </Box>
 
       <Box
         bg="linear-gradient(135deg, rgba(25,25,35,0.8) 0%, rgba(15,15,25,0.9) 100%)"
-        p={8}
-        borderRadius="24px"
+        p={{ base: 4, md: 6, lg: 8 }}
+        borderRadius={{ base: '16px', md: '24px' }}
         border="1px solid"
         borderColor="rgba(255,255,255,0.08)"
         boxShadow="0 25px 50px -12px rgba(0,0,0,0.5)"
-        mb={8}
+        mb={{ base: 5, md: 8 }}
       >
         <VStack gap={6} align="stretch">
           <HStack gap={3} mb={2} flexWrap="wrap">
@@ -317,7 +317,7 @@ export function GeneratePanel({
               )}
             </Box>
           ) : (
-            <Grid templateColumns="repeat(2, 1fr)" gap={4}>
+            <Grid templateColumns={{ base: '1fr', sm: 'repeat(2, 1fr)' }} gap={4}>
               <Box>
                 <Text fontWeight="600" color="white" mb={3} fontSize="sm">
                   Image Model
@@ -336,12 +336,12 @@ export function GeneratePanel({
           <Button
             onClick={mode === 'prompt' ? handleEnhancePrompt : handleGenerate}
             disabled={(mode === 'prompt' ? isEnhancing : isGenerating) || !prompt.trim() || (mode === 'modify' && !modifyImageUrl)}
-            h="60px"
+            h={{ base: '50px', md: '60px' }}
             bg="linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%)"
             color="white"
-            fontSize="lg"
+            fontSize={{ base: 'md', md: 'lg' }}
             fontWeight="600"
-            borderRadius="16px"
+            borderRadius={{ base: '12px', md: '16px' }}
             _hover={{
               transform: 'translateY(-2px)',
               boxShadow: '0 20px 40px rgba(139,92,246,0.4)',
@@ -378,8 +378,8 @@ export function GeneratePanel({
 
       <Box
         bg="linear-gradient(135deg, rgba(25,25,35,0.5) 0%, rgba(15,15,25,0.6) 100%)"
-        p={6}
-        borderRadius="20px"
+        p={{ base: 4, md: 6 }}
+        borderRadius={{ base: '16px', md: '20px' }}
         border="1px solid"
         borderColor="rgba(255,255,255,0.06)"
       >
@@ -394,7 +394,7 @@ export function GeneratePanel({
         />
       </Box>
 
-      <Text fontSize="sm" color="gray.600" textAlign="center" mt={6}>
+      <Text fontSize={{ base: 'xs', md: 'sm' }} color="gray.600" textAlign="center" mt={{ base: 4, md: 6 }} display={{ base: 'none', md: 'block' }}>
         Press <Box as="span" color="gray.400" fontFamily="mono">Ctrl+Enter</Box> to generate quickly
       </Text>
     </Box>

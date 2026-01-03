@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { Box, Button, HStack, Image, Text } from '@chakra-ui/react'
+import { Box, Button, HStack, Image, Text, useBreakpointValue } from '@chakra-ui/react'
 import { FiDownload, FiEdit, FiExternalLink, FiImage, FiTrash2 } from 'react-icons/fi'
 
 const downloadImage = (url, filename) => {
@@ -15,24 +15,25 @@ const downloadImage = (url, filename) => {
 export function ImageCard({ image, onDelete, onReuse }) {
   const [showPopup, setShowPopup] = useState(false)
   const imageRef = useRef(null)
+  const isMobile = useBreakpointValue({ base: true, md: false })
 
   return (
     <Box
       bg="linear-gradient(135deg, rgba(25,25,35,0.6) 0%, rgba(15,15,25,0.8) 100%)"
-      borderRadius="20px"
+      borderRadius={{ base: '12px', md: '20px' }}
       overflow="visible"
       border="1px solid"
       borderColor="rgba(255,255,255,0.06)"
       transition="all 0.3s"
       _hover={{
-        transform: 'translateY(-8px)',
-        boxShadow: '0 30px 60px rgba(0,0,0,0.4)',
+        transform: { base: 'none', md: 'translateY(-8px)' },
+        boxShadow: { base: 'none', md: '0 30px 60px rgba(0,0,0,0.4)' },
         borderColor: 'rgba(139,92,246,0.3)',
       }}
       position="relative"
       role="group"
     >
-      {showPopup &&
+      {showPopup && !isMobile &&
         createPortal(
           <div
             style={{
@@ -91,9 +92,9 @@ export function ImageCard({ image, onDelete, onReuse }) {
         position="relative"
         paddingTop="100%"
         overflow="hidden"
-        borderRadius="20px 20px 0 0"
+        borderRadius={{ base: '12px 12px 0 0', md: '20px 20px 0 0' }}
         ref={imageRef}
-        onMouseEnter={() => setShowPopup(true)}
+        onMouseEnter={() => !isMobile && setShowPopup(true)}
         onMouseLeave={() => setShowPopup(false)}
       >
         <Image
@@ -192,11 +193,11 @@ export function ImageCard({ image, onDelete, onReuse }) {
         </HStack>
       </Box>
 
-      <Box p={4}>
-        <HStack justify="center" gap={4} mb={3}>
+      <Box p={{ base: 2, md: 4 }}>
+        <HStack justify="center" gap={{ base: 3, md: 4 }} mb={{ base: 2, md: 3 }}>
           <Box
             as="button"
-            p={2}
+            p={{ base: 1.5, md: 2 }}
             borderRadius="8px"
             color="gray.500"
             _hover={{ color: 'gray.300', bg: 'rgba(255,255,255,0.05)' }}
@@ -204,12 +205,12 @@ export function ImageCard({ image, onDelete, onReuse }) {
             onClick={() => downloadImage(image.url, `original_${image.filename}`)}
             title="Download Full Size"
           >
-            <FiImage size={20} />
+            <FiImage size={isMobile ? 16 : 20} />
           </Box>
           {image.thumbnailUrl && (
             <Box
               as="button"
-              p={2}
+              p={{ base: 1.5, md: 2 }}
               borderRadius="8px"
               color="gray.500"
               _hover={{ color: 'gray.300', bg: 'rgba(255,255,255,0.05)' }}
@@ -217,13 +218,13 @@ export function ImageCard({ image, onDelete, onReuse }) {
               onClick={() => downloadImage(image.thumbnailUrl, `thumb_${image.filename}`)}
               title="Download Thumbnail"
             >
-              <FiDownload size={20} />
+              <FiDownload size={isMobile ? 16 : 20} />
             </Box>
           )}
           {onReuse && (
             <Box
               as="button"
-              p={2}
+              p={{ base: 1.5, md: 2 }}
               borderRadius="8px"
               color="gray.500"
               _hover={{ color: '#A78BFA', bg: 'rgba(139,92,246,0.1)' }}
@@ -231,11 +232,11 @@ export function ImageCard({ image, onDelete, onReuse }) {
               onClick={() => onReuse(image)}
               title="Modify this image"
             >
-              <FiEdit size={20} />
+              <FiEdit size={isMobile ? 16 : 20} />
             </Box>
           )}
         </HStack>
-        <Text fontSize="sm" color="gray.400" noOfLines={2} lineHeight="1.5">
+        <Text fontSize={{ base: 'xs', md: 'sm' }} color="gray.400" noOfLines={2} lineHeight="1.5">
           {image.prompt}
         </Text>
       </Box>

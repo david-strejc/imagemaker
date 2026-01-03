@@ -1,4 +1,14 @@
-import { Box, HStack, Text, VStack } from '@chakra-ui/react'
+import {
+  Box,
+  DrawerRoot,
+  DrawerBackdrop,
+  DrawerBody,
+  DrawerCloseTrigger,
+  DrawerContent,
+  HStack,
+  Text,
+  VStack,
+} from '@chakra-ui/react'
 import { FiGrid, FiImage, FiSettings, FiZap } from 'react-icons/fi'
 
 const menuItems = [
@@ -7,17 +17,9 @@ const menuItems = [
   { id: 'settings', label: 'Settings', icon: FiSettings },
 ]
 
-export function Sidebar({ activeTab, setActiveTab }) {
+function SidebarContent({ activeTab, setActiveTab }) {
   return (
-    <Box
-      w="280px"
-      minH="100vh"
-      bg="linear-gradient(180deg, rgba(15,15,25,1) 0%, rgba(10,10,18,1) 100%)"
-      borderRight="1px solid"
-      borderColor="rgba(255,255,255,0.06)"
-      p={6}
-      position="relative"
-    >
+    <>
       <HStack gap={3} mb={10} px={2}>
         <Box
           p={2}
@@ -64,18 +66,62 @@ export function Sidebar({ activeTab, setActiveTab }) {
           )
         })}
       </VStack>
+    </>
+  )
+}
 
-      <Box position="absolute" bottom={6} left={6} right={6}>
-        <Box
-          p={4}
-          borderRadius="16px"
-          bg="linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(99,102,241,0.05) 100%)"
-          border="1px solid"
-          borderColor="rgba(139,92,246,0.2)"
+function PoweredBy() {
+  return (
+    <Box
+      p={4}
+      borderRadius="16px"
+      bg="linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(99,102,241,0.05) 100%)"
+      border="1px solid"
+      borderColor="rgba(139,92,246,0.2)"
+    >
+      <Text fontSize="xs" color="gray.400" mb={1}>Powered by</Text>
+      <Text fontSize="sm" color="white" fontWeight="500">Replicate & Google AI</Text>
+    </Box>
+  )
+}
+
+export function Sidebar({ activeTab, setActiveTab, isOpen, onClose, isMobile }) {
+  // Mobile drawer
+  if (isMobile) {
+    return (
+      <DrawerRoot open={isOpen} placement="start" onOpenChange={(e) => !e.open && onClose()}>
+        <DrawerBackdrop bg="rgba(0,0,0,0.6)" />
+        <DrawerContent
+          bg="linear-gradient(180deg, rgba(15,15,25,1) 0%, rgba(10,10,18,1) 100%)"
+          maxW="280px"
         >
-          <Text fontSize="xs" color="gray.400" mb={1}>Powered by</Text>
-          <Text fontSize="sm" color="white" fontWeight="500">Replicate & Google AI</Text>
-        </Box>
+          <DrawerCloseTrigger color="gray.400" position="absolute" top={4} right={4} />
+          <DrawerBody p={6} display="flex" flexDirection="column">
+            <SidebarContent activeTab={activeTab} setActiveTab={setActiveTab} />
+            <Box mt="auto" pt={6}>
+              <PoweredBy />
+            </Box>
+          </DrawerBody>
+        </DrawerContent>
+      </DrawerRoot>
+    )
+  }
+
+  // Desktop sidebar
+  return (
+    <Box
+      w="280px"
+      minH="100vh"
+      bg="linear-gradient(180deg, rgba(15,15,25,1) 0%, rgba(10,10,18,1) 100%)"
+      borderRight="1px solid"
+      borderColor="rgba(255,255,255,0.06)"
+      p={6}
+      position="relative"
+      display={{ base: 'none', md: 'block' }}
+    >
+      <SidebarContent activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Box position="absolute" bottom={6} left={6} right={6}>
+        <PoweredBy />
       </Box>
     </Box>
   )

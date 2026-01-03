@@ -24,8 +24,8 @@ export function MiniGallery({ images, onDelete, onRefresh, isLoading, pagination
 
   return (
     <Box>
-      <HStack justify="space-between" mb={4}>
-        <Text fontSize="lg" fontWeight="600" color="white">
+      <Flex justify="space-between" align="center" mb={4} direction={{ base: 'column', sm: 'row' }} gap={{ base: 2, sm: 0 }}>
+        <Text fontSize={{ base: 'md', md: 'lg' }} fontWeight="600" color="white">
           Recent Images <Text as="span" color="gray.500" fontWeight="400">({pagination.total})</Text>
         </Text>
         <Button
@@ -38,8 +38,8 @@ export function MiniGallery({ images, onDelete, onRefresh, isLoading, pagination
         >
           Refresh
         </Button>
-      </HStack>
-      <Grid templateColumns="repeat(auto-fill, minmax(180px, 1fr))" gap={4}>
+      </Flex>
+      <Grid templateColumns={{ base: 'repeat(2, 1fr)', sm: 'repeat(auto-fill, minmax(150px, 1fr))', md: 'repeat(auto-fill, minmax(180px, 1fr))' }} gap={{ base: 3, md: 4 }}>
         {images.slice(0, 10).map((image) => (
           <ImageCard key={image.filename} image={image} onDelete={onDelete} onReuse={onReuse} />
         ))}
