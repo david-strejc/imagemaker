@@ -6,7 +6,7 @@
       "env": {
         "IMAGEMAKER_API_URL": "https://images.apertia.ai",
         "IMAGEMAKER_AUTH_USER": "apertia",
-        "IMAGEMAKER_AUTH_PASS": "obrazkujeme88",
+        "IMAGEMAKER_AUTH_PASS": "${IMAGEMAKER_AUTH_PASS}",
         "IMAGEMAKER_DOWNLOAD_DIR": "/tmp/imagemaker-downloads"
       }
     }

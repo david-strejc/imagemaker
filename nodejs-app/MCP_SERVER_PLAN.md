@@ -38,7 +38,7 @@ IMAGEMAKER_API_URL=https://images.apertia.ai
 IMAGEMAKER_AUTH_USER=apertia
 
 # Password for HTTP Basic Authentication
-IMAGEMAKER_AUTH_PASS=obrazkujeme88
+IMAGEMAKER_AUTH_PASS=<password>
 
 # Local download directory (optional)
 # Where downloaded images will be saved
@@ -1319,7 +1319,7 @@ Add to `~/.claude.json` or `~/.claude/claude_desktop_config.json`:
       "env": {
         "IMAGEMAKER_API_URL": "https://images.apertia.ai",
         "IMAGEMAKER_AUTH_USER": "apertia",
-        "IMAGEMAKER_AUTH_PASS": "obrazkujeme88",
+        "IMAGEMAKER_AUTH_PASS": "<password>",
         "IMAGEMAKER_DOWNLOAD_DIR": "/tmp/imagemaker-downloads"
       }
     }
@@ -1340,7 +1340,7 @@ If published to npm:
       "env": {
         "IMAGEMAKER_API_URL": "https://images.apertia.ai",
         "IMAGEMAKER_AUTH_USER": "apertia",
-        "IMAGEMAKER_AUTH_PASS": "obrazkujeme88"
+        "IMAGEMAKER_AUTH_PASS": "<password>"
       }
     }
   }
